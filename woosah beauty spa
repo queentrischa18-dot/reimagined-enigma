@@ -1,0 +1,520 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import {
+  MessageCircle,
+  Calendar,
+  Sparkles,
+  Instagram,
+  Phone,
+  Star,
+  Menu,
+  X,
+} from 'lucide-react'
+import { useState } from 'react'
+
+const features = [
+  {
+    icon: <Sparkles className="w-8 h-8 text-[#7a1f3d]" />,
+    title: 'AI Beauty Assistant',
+    desc: 'Get instant answers, skincare recommendations, pricing, and appointment help 24/7.',
+  },
+  {
+    icon: <Calendar className="w-8 h-8 text-[#7a1f3d]" />,
+    title: 'Online Scheduling',
+    desc: 'Book services online anytime with real-time staff availability and automated confirmations.',
+  },
+  {
+    icon: <MessageCircle className="w-8 h-8 text-[#7a1f3d]" />,
+    title: 'WhatsApp & Instagram Booking',
+    desc: 'Book directly through Instagram DMs or WhatsApp with our intelligent chatbot assistant.',
+  },
+]
+
+const services = [
+  {
+    title: 'Hydrating Facial',
+    image:
+      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1200&auto=format&fit=crop',
+    desc: 'Deep hydration and glowing skin renewal.',
+  },
+  {
+    title: 'Relaxation Massage',
+    image:
+      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1200&auto=format&fit=crop',
+    desc: 'Release stress with a calming full-body massage.',
+  },
+  {
+    title: 'Body Scrub Therapy',
+    image:
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop',
+    desc: 'Exfoliating luxury treatment for radiant skin.',
+  },
+]
+
+const testimonials = [
+  {
+    name: 'Amanda',
+    text: 'The AI assistant made booking so easy and the spa experience was incredible.',
+  },
+  {
+    name: 'Shanice',
+    text: 'Luxury atmosphere, amazing customer service and beautiful results every time.',
+  },
+  {
+    name: 'Melissa',
+    text: 'My favorite spa in Georgetown. Professional, relaxing and modern.',
+  },
+]
+
+function PrimaryButton({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <button className="bg-[#7a1f3d] hover:bg-[#641732] transition-all duration-300 px-8 py-4 rounded-full text-lg font-semibold shadow-xl text-white hover:scale-105">
+      {children}
+    </button>
+  )
+}
+
+export default function WoosahBeautySpaHomepage() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <div className="min-h-screen bg-[#f8f3f0] text-[#3d2a2a] font-sans overflow-hidden">
+      {/* Floating WhatsApp */}
+      <a
+        href="https://wa.me/5920000000"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 bg-[#7a1f3d] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition"
+      >
+        <MessageCircle className="w-7 h-7" />
+      </a>
+
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-white/70 border-b border-pink-100">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-[#7a1f3d]">
+            Woosah Beauty Spa
+          </h1>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#services" className="hover:text-[#7a1f3d] transition">
+              Services
+            </a>
+
+            <a href="#ai" className="hover:text-[#7a1f3d] transition">
+              AI Assistant
+            </a>
+
+            <a href="#reviews" className="hover:text-[#7a1f3d] transition">
+              Reviews
+            </a>
+
+            <PrimaryButton>
+              Book Now
+            </PrimaryButton>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button
+            className="md:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className="md:hidden bg-white px-6 py-6 space-y-4 border-t border-pink-100">
+            <a href="#services" className="block">
+              Services
+            </a>
+
+            <a href="#ai" className="block">
+              AI Assistant
+            </a>
+
+            <a href="#reviews" className="block">
+              Reviews
+            </a>
+
+            <PrimaryButton>
+              Book Appointment
+            </PrimaryButton>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section
+        className="relative h-screen flex items-center justify-center bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1600&auto=format&fit=crop')",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50"></div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 70 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative z-10 text-center px-6 max-w-4xl text-white"
+        >
+          <p className="uppercase tracking-[0.4em] text-sm mb-4 text-pink-200">
+            Luxury Beauty & Wellness
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
+            Woosah Beauty Spa
+          </h1>
+
+          <p className="text-lg md:text-2xl text-gray-200 mb-8 leading-relaxed">
+            Relax. Renew. Radiate.
+            <br />
+            AI-powered beauty experiences designed for modern self-care.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <PrimaryButton>
+              Book Appointment
+            </PrimaryButton>
+
+            <button className="border border-white hover:bg-white hover:text-black transition-all duration-300 px-8 py-4 rounded-full text-lg font-semibold">
+              Chat With AI Assistant
+            </button>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 bg-white">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-center">
+          {[
+            ['500+', 'Appointments'],
+            ['24/7', 'AI Support'],
+            ['4.9★', 'Client Rating'],
+            ['100%', 'Luxury Experience'],
+          ].map((item, index) => (
+            <div key={index}>
+              <h3 className="text-4xl font-bold text-[#7a1f3d] mb-2">
+                {item[0]}
+              </h3>
+
+              <p className="text-gray-600">
+                {item[1]}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold mb-4">
+            Your Beauty Experience, Simplified
+          </h2>
+
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Everything you need for seamless self-care booking and luxury wellness experiences.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {features.map((item, index) => (
+            <motion.div
+              whileHover={{ y: -10 }}
+              key={index}
+              className="bg-white rounded-3xl shadow-lg p-8 hover:shadow-2xl transition duration-300"
+            >
+              <div className="w-16 h-16 rounded-full bg-pink-100 mb-6 flex items-center justify-center">
+                {item.icon}
+              </div>
+
+              <h3 className="text-2xl font-semibold mb-4">
+                {item.title}
+              </h3>
+
+              <p className="text-gray-600 leading-relaxed">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section
+        id="services"
+        className="py-24 bg-[#fff8f8] px-6"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-14 gap-6">
+            <div>
+              <p className="uppercase tracking-[0.3em] text-sm text-[#7a1f3d] mb-3">
+                Signature Treatments
+              </p>
+
+              <h2 className="text-4xl font-bold">
+                Luxury Services
+              </h2>
+            </div>
+
+            <PrimaryButton>
+              View All Services
+            </PrimaryButton>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                key={index}
+                className="overflow-hidden rounded-3xl shadow-xl bg-white"
+              >
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="h-80 w-full object-cover"
+                  loading="lazy"
+                />
+
+                <div className="p-6">
+                  <h3 className="text-2xl font-semibold mb-3">
+                    {service.title}
+                  </h3>
+
+                  <p className="text-gray-600 mb-5">
+                    {service.desc}
+                  </p>
+
+                  <button className="text-[#7a1f3d] font-semibold hover:underline">
+                    Book Treatment →
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI Assistant */}
+      <section
+        id="ai"
+        className="py-24 px-6 max-w-7xl mx-auto"
+      >
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="uppercase tracking-[0.3em] text-sm text-[#7a1f3d] mb-3">
+              AI Concierge
+            </p>
+
+            <h2 className="text-5xl font-bold mb-8 leading-tight">
+              Your 24/7 Beauty Assistant
+            </h2>
+
+            <div className="space-y-6 text-lg text-gray-600">
+              <p>✓ Recommends treatments based on skin concerns</p>
+              <p>✓ Answers pricing and service questions instantly</p>
+              <p>✓ Suggests available booking times</p>
+              <p>✓ Handles cancellations and rescheduling</p>
+              <p>✓ Upsells spa packages and add-ons</p>
+            </div>
+
+            <div className="mt-10">
+              <PrimaryButton>
+                Start AI Chat
+              </PrimaryButton>
+            </div>
+          </div>
+
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+            }}
+            className="bg-white rounded-[2rem] shadow-2xl p-8 border border-pink-100"
+          >
+            <div className="space-y-4">
+              <div className="bg-pink-100 text-[#3d2a2a] rounded-2xl p-4 max-w-sm">
+                Hi ✨ What would you like to book today?
+              </div>
+
+              <div className="bg-[#7a1f3d] text-white rounded-2xl p-4 ml-auto max-w-sm">
+                I need a facial for acne-prone skin.
+              </div>
+
+              <div className="bg-pink-100 text-[#3d2a2a] rounded-2xl p-4 max-w-sm">
+                I recommend our Acne Treatment Facial with LED Therapy.
+                <br />
+                Available today:
+                <br />• 4:00 PM
+                <br />• 6:30 PM
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section
+        id="reviews"
+        className="py-24 bg-[#7a1f3d] text-white px-6"
+      >
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="uppercase tracking-[0.3em] text-sm text-pink-200 mb-4">
+            Client Love
+          </p>
+
+          <h2 className="text-4xl font-bold mb-14">
+            Trusted By Our Beautiful Clients
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((item, index) => (
+              <div
+                key={index}
+                className="bg-white/10 rounded-3xl p-8 backdrop-blur-sm"
+              >
+                <div className="flex justify-center gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className="w-5 h-5 fill-current"
+                    />
+                  ))}
+                </div>
+
+                <p className="text-lg italic leading-relaxed mb-6">
+                  "{item.text}"
+                </p>
+
+                <p className="text-pink-200 font-semibold">
+                  — {item.name}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6 text-center max-w-4xl mx-auto">
+        <h2 className="text-5xl font-bold mb-6">
+          Ready To Relax?
+        </h2>
+
+        <p className="text-xl text-gray-600 mb-10 leading-relaxed">
+          Experience luxury beauty treatments with AI-powered convenience.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <PrimaryButton>
+            Book Appointment
+          </PrimaryButton>
+
+          <button className="border border-[#7a1f3d] text-[#7a1f3d] hover:bg-[#7a1f3d] hover:text-white transition px-8 py-4 rounded-full text-lg font-semibold">
+            Message on WhatsApp
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#2a161c] text-white py-16 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
+          <div>
+            <h3 className="text-2xl font-bold mb-4">
+              Woosah Beauty Spa
+            </h3>
+
+            <p className="text-gray-300 leading-relaxed">
+              Luxury beauty and wellness experiences in Georgetown, Guyana.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4">
+              Quick Links
+            </h4>
+
+            <div className="space-y-3 text-gray-300">
+              <p>Services</p>
+              <p>Bookings</p>
+              <p>AI Assistant</p>
+              <p>Contact</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4">
+              Contact
+            </h4>
+
+            <div className="space-y-3 text-gray-300">
+              <p>Georgetown, Guyana</p>
+              <p>+592 000-0000</p>
+              <p>info@woosahspa.com</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4">
+              Follow Us
+            </h4>
+
+            <div className="flex gap-4">
+              <a
+                href="#"
+                className="bg-white/10 p-3 rounded-full hover:bg-white/20 transition"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+
+              <a
+                href="#"
+                className="bg-white/10 p-3 rounded-full hover:bg-white/20 transition"
+              >
+                <Phone className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 mt-12 pt-6 text-center text-gray-400 text-sm">
+          © 2026 Woosah Beauty Spa. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  )
+}const handleBooking = async () => {
+  const response = await fetch('/api/book', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      customerName: 'Jane Doe',
+      customerEmail: 'janedoe@email.com',
+      service: 'Hydrating Facial',
+      startTime: '2026-05-12T14:00:00',
+      endTime: '2026-05-12T15:00:00',
+    }),
+  })
+
+  const data = await response.json()
+
+  if (data.success) {
+    alert('Appointment booked successfully!')
+  }
+}<PrimaryButton onClick={handleBooking}>
+  Book Appointment
+</PrimaryButton>
+npx plugins add vercel/vercel-plugin
